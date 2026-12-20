@@ -1,0 +1,22 @@
+version: "2.4"
+
+services:
+  zt-redsock:
+    image: gerandonk/zt-redsock:latest
+    container_name: zt-redsock
+    restart: unless-stopped
+    network_mode: host
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      - net.ipv4.conf.all.route_localnet=1
+      - net.ipv4.conf.default.route_localnet=1
+    environment:
+      - ZT_NETWORK_ID=8056c2e21c000001
+      - ZT_SUBNET=10.147.17.0/24
+      - ZT_INBOUND_FORWARDS=2222:22 8080:80
+    volumes:
+      - zt_identity:/var/lib/zerotier-id
+
+volumes:
+  zt_identity:
